@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartment Maintenance Complaint Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Apartment Maintenance Complaint Management</h1>
+
+    <div class="card">
+      <h2 id="formTitle">Register Complaint</h2>
+      <form id="complaintForm">
+        <input type="hidden" id="complaintId" />
+        <div class="form-grid">
+          <input type="text" id="residentName" placeholder="Resident Name" required />
+          <input type="text" id="apartmentNumber" placeholder="Apartment Number (e.g. A-302)" required />
+          <input type="text" id="complaintCategory" placeholder="Category (Plumbing/Electrical)" required />
+          <input type="text" id="complaintDescription" placeholder="Complaint Description" required />
+          <input type="text" id="priorityLevel" placeholder="Priority (HIGH/MEDIUM/LOW)" required />
+          <input type="text" id="assignedStaff" placeholder="Assigned Staff" />
+          <input type="date" id="complaintDate" />
+          <input type="text" id="complaintStatus" placeholder="Status (OPEN/IN_PROGRESS/RESOLVED)" />
+        </div>
+        <div class="btn-group">
+          <button type="submit" id="submitBtn">Save</button>
+          <button type="button" class="secondary" onclick="resetForm()">Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Get Complaint By ID</h2>
+      <div class="search-bar">
+        <input type="number" id="searchId" placeholder="Enter Complaint ID" />
+        <button type="button" onclick="getById()">Get</button>
+        <button type="button" class="secondary" onclick="loadComplaints()">Show All</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Resident</th>
+            <th>Apt No</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Staff</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="complaintTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
